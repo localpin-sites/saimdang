@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>상담 신청 관리 · 사임당 홈케어 수원지사</title>
+<meta name="description" content="상담 신청 관리 화면">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="admin.css?v=20261221">
+</head>
+<body class="ad-body">
+<header class="ad-top" id="adTop" hidden><div class="ad-top-in"><a class="ad-brand" href="admin"><img src="reviews/logo.jpg" alt="" width="36" height="36"><span>사임당 홈케어 <small>수원지사</small></span></a><em>관리자</em></div></header>
+<main class="ad-wrap">
+  <section id="vOff" class="ad-card ad-off" hidden><h2>상담 신청 관리</h2><p>관리 화면은 아직 연결 전입니다.<br>연결이 끝나면 이곳에서 로그인해 상담 신청을 확인하실 수 있습니다.</p></section>
+
+  <section id="vAuth" class="lm" hidden>
+    <div class="lm-card">
+      <div class="lm-l">
+        <a class="ad-brand" href="./"><img src="reviews/logo.jpg" alt="" width="44" height="44"><span>사임당 홈케어 <small>수원지사</small></span></a>
+        <div class="lm-copyl"><p class="lm-eyebrow">Administrator</p><p class="lm-big">상담 신청을<br>한곳에서 확인하세요.</p><p class="lm-sm">홈페이지 상담 신청서로 들어온 신청을 보고, 연락 여부와 메모를 남깁니다.</p></div>
+      </div>
+      <div class="lm-r">
+        <form id="lgForm" class="lm-f">
+          <h1>관리자 로그인</h1>
+          <input type="text" id="lgId" placeholder="아이디" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="아이디" required>
+          <input type="password" id="lgPw" placeholder="비밀번호" autocomplete="current-password" aria-label="비밀번호" required>
+          <label class="lm-rem"><input type="checkbox" id="lgRem">아이디 기억하기</label>
+          <button class="lm-go" type="submit">로그인</button>
+          <p class="ad-msg" id="lgMsg" hidden></p>
+          <p class="lm-sw">처음이신가요? <button type="button" data-go="join">관리자 회원가입</button></p>
+        </form>
+        <form id="jnForm" class="lm-f" hidden>
+          <h1>관리자 회원가입</h1>
+          <input type="text" id="jnName" placeholder="이름 (예: 이금원 원장)" maxlength="20" aria-label="이름" required>
+          <input type="text" id="jnId" placeholder="아이디 (영문 소문자·숫자 4~20자)" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" aria-label="아이디" required>
+          <input type="password" id="jnPw" placeholder="비밀번호 (8자 이상)" autocomplete="new-password" aria-label="비밀번호" required>
+          <input type="password" id="jnPw2" placeholder="비밀번호 확인" autocomplete="new-password" aria-label="비밀번호 확인" required>
+          <input type="text" id="jnCode" placeholder="가입 코드 (로컬핀에서 받은 코드)" autocapitalize="characters" spellcheck="false" aria-label="가입 코드" required>
+          <button class="lm-go" type="submit">가입하고 시작하기</button>
+          <p class="ad-msg" id="jnMsg" hidden></p>
+          <p class="lm-sw">이미 계정이 있으신가요? <button type="button" data-go="login">로그인</button></p>
+        </form>
+        <p class="lm-copy">비밀번호를 잊으셨다면 로컬핀에 말씀해 주세요.<br>© 사임당 홈케어 수원지사</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="vApp" hidden>
+    <div class="ad-bar"><p><b id="adWho"></b>님, 안녕하세요.</p><div class="ad-btns"><a class="ad-ghost" href="./" target="_blank" rel="noopener">홈페이지 보기</a><button class="ad-ghost" type="button" id="adOut">로그아웃</button></div></div>
+    <section class="ad-card">
+      <h2>상담 신청 <small id="apCount"></small> <em id="apNew" hidden></em></h2>
+      <p class="ad-sub">홈페이지 상담 신청서로 들어온 신청입니다. 연락한 뒤 진행 상태를 바꾸고 메모를 남겨 두세요.</p>
+      <div class="ap-stats" id="apStats"></div>
+      <div class="ap-tools"><select id="apFSvc" aria-label="궁금한 내용으로 거르기"><option value="">궁금한 내용 전체</option></select><input type="search" id="apQ" placeholder="성함·연락처 찾기" aria-label="성함·연락처 찾기"><button type="button" class="ad-ghost" id="apCsv">엑셀(CSV) 내려받기</button></div>
+      <div id="apList"></div>
+      <p class="ad-foot">신청서에 "신청일부터 1년 보관"이라고 안내하고 있어요. 1년이 지난 신청은 지워 주세요.</p>
+    </section>
+  </div>
+</main>
+<script src="sd-config.js?v=20261221"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="admin.js?v=20261221"></script>
+</body></html>

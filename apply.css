@@ -1,0 +1,65 @@
+/* 상담 신청서 (#apply) — 2026-12-21. 사임당 색·글꼴(style.css 이름표)만 씀 */
+.ap { margin: 64px auto 0; max-width: 1080px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 0; text-align: left; border: 1px solid var(--line); background: var(--white); }
+.ap-side { background: var(--dark); color: var(--on-dark-2); padding: 48px 44px; display: flex; flex-direction: column; }
+.ap-side .eyebrow { color: var(--accent-on-dark); }
+.ap-side .eyebrow::before { background: var(--accent-on-dark); }
+.ap-side h3 { margin-top: 18px; color: var(--on-dark); font-size: 26px; line-height: 1.45; }
+.ap-steps { list-style: none; margin: 34px 0 0; padding: 0; counter-reset: s; }
+.ap-steps li { counter-increment: s; position: relative; padding: 0 0 26px 58px; }
+.ap-steps li::before { content: "0" counter(s); position: absolute; left: 0; top: -2px; font-family: var(--latin); font-style: italic; font-size: 28px; line-height: 1; color: var(--accent-on-dark); }
+.ap-steps b { display: block; color: var(--on-dark); font-size: 17px; font-weight: 600; }
+.ap-steps span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.6; }
+.ap-alt { margin-top: auto; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.18); }
+.ap-alt p { font-size: 15px; line-height: 1.6; }
+.ap-alt .hrs { margin-top: 4px; font-size: 14px; color: var(--accent-on-dark); }
+.ap-alt a { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 48px; padding: 0 22px; border: 1px solid rgba(255,255,255,.5); color: var(--on-dark); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+.ap-alt a:hover { background: var(--on-dark); color: var(--text); }
+
+.ap-form, .ap-done { padding: 44px 44px 40px; }
+.ap-f { display: block; margin-bottom: 20px; }
+.ap-f > span { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--text); }
+.ap-f em { font-style: normal; font-weight: 500; color: var(--text-2); }
+.ap-f input, .ap-f select, .ap-f textarea { width: 100%; border: 1px solid var(--line); border-radius: 0; padding: 14px 15px; font: inherit; font-size: 16px; line-height: 1.5; color: var(--text); background: var(--white); }
+.ap-f textarea { resize: vertical; }
+.ap-f select { appearance: none; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%237A6350' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center / 18px; padding-right: 42px; }
+.ap-f input:focus, .ap-f select:focus, .ap-f textarea:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 3px rgba(165,139,115,.22); }
+.ap-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.ap-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ap-agree { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 24px; padding: 16px; background: var(--soft); cursor: pointer; }
+.ap-agree input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--dark); }
+.ap-agree b { display: block; font-size: 15px; font-weight: 600; color: var(--text); }
+.ap-agree small { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+.ap-send { width: 100%; min-height: 60px; border: 1px solid var(--dark); background: var(--dark); color: var(--on-dark); font: inherit; font-size: 17px; font-weight: 600; letter-spacing: .02em; cursor: pointer; transition: background .2s; }
+.ap-send:hover { background: #000; }
+.ap-send:disabled { opacity: .6; cursor: wait; }
+.ap-msg { margin-top: 14px; padding: 12px 15px; background: #FBEDEA; color: #8E2A1E; font-size: 15px; font-weight: 600; line-height: 1.5; }
+.ap-msg.ok { background: var(--soft); color: var(--accent-text); }
+.ap-msg[hidden], .ap-form[hidden], .ap-done[hidden] { display: none; }
+.ap-done { text-align: center; align-self: center; }
+.ap-done b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--text); }
+.ap-done p { margin: 14px 0 26px; color: var(--text-2); line-height: 1.7; }
+.ap-done button { min-height: 50px; padding: 0 24px; border: 1px solid var(--text); background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .ap { grid-template-columns: 1fr; margin-top: 48px; }
+  .ap-side { order: 2; padding: 36px 28px; }
+  .ap-form, .ap-done { padding: 34px 28px 30px; }
+}
+@media (max-width: 640px) {
+  .ap { margin-top: 40px; }
+  .ap-side { padding: 30px 22px; }
+  .ap-side h3 { font-size: 22px; }
+  .ap-form, .ap-done { padding: 28px 20px 24px; }
+  .ap-two { grid-template-columns: 1fr; }
+}
+.ap .eyebrow { justify-content: flex-start; }
+/* 2026-12-21 네이버 예약과 같은 항목 */
+.ap-f em.req { margin-left: 2px; font-size: 13px; font-weight: 600; color: var(--accent-text); }
+.ap-topics { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; }
+.ap-topics legend { padding: 0; margin-bottom: 10px; font-size: 15px; font-weight: 600; color: var(--text); }
+.ap-chk { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-chk label { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); cursor: pointer; font-size: 15px; white-space: nowrap; transition: border-color .15s, background .15s; }
+.ap-chk input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--dark); }
+.ap-chk label:has(input:checked) { border-color: var(--text); background: var(--soft); }
+#apKidsF.off { opacity: .45; }
+@media (max-width: 640px) { .ap-chk label { padding: 0 11px; font-size: 14.5px; } }
