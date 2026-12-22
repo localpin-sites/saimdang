@@ -63,3 +63,9 @@
 .ap-chk label:has(input:checked) { border-color: var(--text); background: var(--soft); }
 #apKidsF.off { opacity: .45; }
 @media (max-width: 640px) { .ap-chk label { padding: 0 11px; font-size: 14.5px; } }
+/* 2026-12-22: 휴대폰(특히 아이폰)에서 날짜 칸이 옆으로 삐져나오던 것 고침 */
+.ap-f, .ap-two > * { min-width: 0; }
+.ap-f input, .ap-f select, .ap-f textarea { box-sizing: border-box; display: block; max-width: 100%; min-width: 0; }
+.ap-f input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 54px; text-align: left; }
+.ap-f input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+.ap-f input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; }
