@@ -131,3 +131,99 @@
   .cols ul { padding: 0 18px; }
 }
 .head { padding-bottom: 0; }
+
+/* 2027 요금표: ① 아기 수 → ② 출산 순서·관리사 수 두 단계 고르기 */
+.fee-step { margin-top: 20px; }
+.fee-step + .fee-step { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--beige-line); }
+.fee-q { display: block; font-size: 14px; font-weight: 600; color: var(--accent-text); letter-spacing: -0.01em; }
+.fee-step .fee-chips { margin-top: 10px; }
+.fee-chip[hidden] { display: none; }
+.fee-s .fee-chip { min-height: 40px; border-radius: 999px; padding: 0 16px; }
+.fee-s .fee-chip[aria-pressed="true"] { background: var(--beige); border-color: var(--accent); color: var(--accent-text); }
+@media (max-width: 600px) {
+  .fee-g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .fee-g .fee-chip { padding: 0 6px; }
+}
+
+/* ③ 소득 구분 + 큰 결과 카드 */
+.fee-t-help { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+.fee-t .fee-chip:last-child { border-style: dashed; }
+.fee-res { margin-top: 26px; padding: 28px 28px 26px; background: var(--beige-2); border: 1px solid var(--beige-line); }
+.fee-res[hidden] { display: none; }
+.fr-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.fr-sub { margin-top: 2px; font-size: 14px; color: var(--text-2); }
+.fr-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fr-cards li { margin: 0; padding: 20px 18px 18px; background: var(--white); border: 1px solid var(--beige-line); text-align: center; }
+.fr-name { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--beige); font-size: 14px; font-weight: 600; color: var(--accent-text); }
+.fr-cards b { display: block; margin-top: 12px; font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1.15; color: var(--text); letter-spacing: -0.01em; }
+.fr-cards b i { font-style: normal; font-size: 16px; margin-left: 2px; }
+.fr-cards small { display: block; margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--text-2); word-break: keep-all; }
+.fr-grid { margin-top: 16px; display: grid; grid-template-columns: 74px repeat(3, 1fr); background: var(--white); border: 1px solid var(--beige-line); }
+.fr-grid > * { padding: 14px 8px; border-bottom: 1px solid var(--beige-line); text-align: center; }
+.fr-grid > :nth-last-child(-n+4) { border-bottom: 0; }
+.fr-h { font-size: 14px; font-weight: 600; color: var(--accent-text); background: var(--beige); }
+.fr-grid > span:first-child { background: var(--beige); }
+.fr-t { font-size: 15px; font-weight: 700; background: var(--beige-2); }
+.fr-grid b { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--text); }
+.fr-foot { margin-top: 14px; font-size: 14px; color: var(--text-2); word-break: keep-all; }
+.fr-foot a { color: var(--accent-text); font-weight: 600; white-space: nowrap; }
+.fee-all { margin-top: 18px; }
+.fee-all summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--accent-text); border-bottom: 1px solid currentColor; list-style: none; }
+.fee-all summary::-webkit-details-marker { display: none; }
+.fee-all summary::after { content: "＋"; margin-left: 8px; font-weight: 400; }
+.fee-all[open] summary::after { content: "－"; }
+@media (max-width: 600px) {
+  .fee-res { padding: 20px 16px 18px; margin-left: -4px; margin-right: -4px; }
+  .fr-cards { grid-template-columns: 1fr; gap: 8px; }
+  .fr-cards li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; padding: 14px 16px; text-align: left; }
+  .fr-cards b { margin-top: 0; text-align: right; font-size: 26px; }
+  .fr-cards small { grid-column: 1 / -1; margin-top: 4px; font-size: 12.5px; }
+  .fr-grid { grid-template-columns: 56px repeat(3, 1fr); }
+  .fr-grid > * { padding: 12px 2px; }
+  .fr-h { font-size: 12.5px; }
+  .fr-t { font-size: 14px; }
+  .fr-grid b { font-size: 15px; }
+}
+/* 결과 카드 다듬기 */
+.fee-chip[aria-pressed="true"]:hover { color: #fff; }
+.fee-s .fee-chip[aria-pressed="true"]:hover { color: var(--accent-text); }
+.topic .fr-cards { border-top: 0; }
+.topic .fr-cards li { border: 1px solid var(--beige-line); }
+.topic .fr-cards li::before { display: none; }
+.fr-cards b { white-space: nowrap; }
+.fr-cards small span { display: block; }
+@media (max-width: 600px) {
+  .fee-t { display: grid; grid-template-columns: repeat(3, 1fr) 1.6fr; gap: 6px; }
+  .fee-t .fee-chip { padding: 0 4px; }
+  .topic .fr-cards li { padding: 14px 14px; }
+  .fr-cards small { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+}
+@media (max-width: 374px) {
+  .fee-t { grid-template-columns: 1fr 1fr; }
+  .fr-cards b { font-size: 22px; }
+  .fr-cards b i { font-size: 14px; }
+  .fr-name { font-size: 13px; padding: 3px 10px; }
+}
+
+/* 마무리: 누르는 느낌·바뀌는 흐름·숫자 폭 고정 */
+.fee-chip { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1); -webkit-tap-highlight-color: transparent; }
+.fee-chip:active { transform: scale(0.97); }
+@media (hover: none) {
+  .fee-chip:hover { border-color: var(--line); color: var(--text-2); }
+  .fee-chip[aria-pressed="true"]:hover { border-color: var(--accent-text); color: #fff; }
+  .fee-s .fee-chip[aria-pressed="true"]:hover { border-color: var(--accent); color: var(--accent-text); }
+}
+.fee-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fr-cards b, .fr-grid b, .fr-cards small, .fee-tbl td b { font-variant-numeric: tabular-nums; }
+.fee-q { font-size: 15px; }
+.fee-res { margin-top: 28px; }
+.fr-title { font-size: 17px; letter-spacing: -0.01em; }
+.fr-sub { margin-top: 4px; }
+.fr-cards { margin-top: 20px; }
+.fr-cards li { transition: border-color 160ms ease; }
+.fr-cards b { margin-top: 14px; }
+.fr-cards small { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--beige-line); }
+@media (max-width: 600px) {
+  .fr-cards small { margin-top: 8px; padding-top: 8px; }
+  .fee-q { font-size: 14.5px; }
+}

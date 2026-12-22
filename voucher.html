@@ -20,11 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+KR:wght@500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261216b">
+  <link rel="stylesheet" href="style.css?v=20261222">
 <link rel="canonical" href="https://suwonsaimdang.com/voucher.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"사임당 홈케어 수원지사","item":"https://suwonsaimdang.com/"},{"@type":"ListItem","position":2,"name":"정부 지원 이용 안내","item":"https://suwonsaimdang.com/voucher.html"}]}</script>
   <link rel="stylesheet" href="info.css?v=20261117f">
-  <link rel="stylesheet" href="voucher.css?v=20261117f">
+  <link rel="stylesheet" href="voucher.css?v=20261222d">
 </head>
 <body class="no-mcta">
   <p class="gov-bar"><span class="gov-a">정부 지원 산모·신생아 건강관리 서비스 제공기관</span><span class="gov-sep" aria-hidden="true"></span><span class="gov-b"><b>보건복지부 바우처</b> 사용 가능 기관</span></p>
@@ -169,75 +169,129 @@
           <h2><span class="no">5</span>서비스 기간과 본인부담금</h2>
           <p class="lead">아기 수와 출산 순서에 따라 고를 수 있는 기간과 금액이 달라요.</p>
           <div class="fee-box">
-            <h3>2026년 본인부담금 한눈에 보기</h3>
-            <p class="fee-help">아기 수·출산 순서를 누르면 그에 맞는 금액이 보여요. 굵은 숫자가 산모님이 내시는 본인부담금이에요.</p>
-            <div class="fee-chips" role="group" aria-label="아기 수·출산 순서 고르기"><button type="button" class="fee-chip" data-fee="A1" aria-pressed="true">첫째</button><button type="button" class="fee-chip" data-fee="A2" aria-pressed="false">둘째</button><button type="button" class="fee-chip" data-fee="A3" aria-pressed="false">셋째 이상</button><button type="button" class="fee-chip" data-fee="B1" aria-pressed="false">쌍둥이 · 관리사 1명</button><button type="button" class="fee-chip" data-fee="B2" aria-pressed="false">쌍둥이 · 관리사 2명</button></div>
+            <h3>2027년 본인부담금 한눈에 보기</h3>
+            <p class="fee-help">세 가지만 차례로 누르시면 산모님이 내실 본인부담금이 바로 보여요.</p>
+            <div class="fee-step"><span class="fee-q">① 아기는 몇 명인가요?</span><div class="fee-chips fee-g" role="group" aria-label="아기 수 고르기"><button type="button" class="fee-chip" data-g="one" aria-pressed="true">아기 1명</button><button type="button" class="fee-chip" data-g="two" aria-pressed="false">쌍둥이</button><button type="button" class="fee-chip" data-g="three" aria-pressed="false">세쌍둥이</button><button type="button" class="fee-chip" data-g="four" aria-pressed="false">네쌍둥이 이상</button></div></div>
+            <div class="fee-step"><span class="fee-q" id="fee-q2">② 몇째 아이인가요?</span><div class="fee-chips fee-s" role="group" aria-labelledby="fee-q2"><button type="button" class="fee-chip" data-fee="A1" data-g="one" aria-pressed="true">첫째</button><button type="button" class="fee-chip" data-fee="A2" data-g="one" aria-pressed="false">둘째</button><button type="button" class="fee-chip" data-fee="A3" data-g="one" aria-pressed="false">셋째 이상</button><button type="button" class="fee-chip" data-fee="B1" data-g="two" aria-pressed="false">관리사 1명</button><button type="button" class="fee-chip" data-fee="B2" data-g="two" aria-pressed="false">관리사 2명</button><button type="button" class="fee-chip" data-fee="C2" data-g="three" aria-pressed="false">관리사 2명</button><button type="button" class="fee-chip" data-fee="C3" data-g="three" aria-pressed="false">관리사 3명</button><button type="button" class="fee-chip" data-fee="D2" data-g="four" aria-pressed="false">관리사 2명</button><button type="button" class="fee-chip" data-fee="D4" data-g="four" aria-pressed="false">관리사 4명</button></div></div>
+            <div class="fee-step"><span class="fee-q" id="fee-q3">③ 소득 구분을 아시나요?</span><div class="fee-chips fee-t" role="group" aria-labelledby="fee-q3"><button type="button" class="fee-chip" data-t="0" aria-pressed="false">가형</button><button type="button" class="fee-chip" data-t="1" aria-pressed="true">통합형</button><button type="button" class="fee-chip" data-t="2" aria-pressed="false">라형</button><button type="button" class="fee-chip" data-t="all" aria-pressed="false">잘 모르겠어요</button></div><p class="fee-t-help">보건소 결정 안내에 적혀 있어요. 모르셔도 <b>잘 모르겠어요</b>를 누르면 세 가지를 함께 보여 드려요.</p></div>
+            <div class="fee-res" id="fee-res" aria-live="polite" hidden></div>
+            <details class="fee-all" open><summary>전체 금액표 보기</summary>
             <div class="fee" id="fee-A1">
               <table class="fee-tbl">
                 <caption>아기 1명 · 첫째 — 본인부담금</caption>
-                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 5일<small>서비스 가격 732,000</small></th><th scope="col">표준 10일<small>서비스 가격 1,464,000</small></th><th scope="col">연장 15일<small>서비스 가격 2,196,000</small></th></tr></thead>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 5일<small>서비스 가격 756,000</small></th><th scope="col">표준 10일<small>서비스 가격 1,512,000</small></th><th scope="col">연장 15일<small>서비스 가격 2,268,000</small></th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">가형</th><td><b>73,000</b><small>정부 지원 659,000</small></td><td><b>299,000</b><small>정부 지원 1,165,000</small></td><td><b>671,000</b><small>정부 지원 1,525,000</small></td></tr>
-                  <tr><th scope="row">통합형</th><td><b>163,000</b><small>정부 지원 569,000</small></td><td><b>462,000</b><small>정부 지원 1,002,000</small></td><td><b>893,000</b><small>정부 지원 1,303,000</small></td></tr>
-                  <tr><th scope="row">라형</th><td><b>276,000</b><small>정부 지원 456,000</small></td><td><b>700,000</b><small>정부 지원 764,000</small></td><td><b>1,161,000</b><small>정부 지원 1,035,000</small></td></tr>
+                  <tr><th scope="row">가형</th><td><b>76,000</b><small>정부 지원 680,000</small></td><td><b>309,000</b><small>정부 지원 1,203,000</small></td><td><b>693,000</b><small>정부 지원 1,575,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>168,000</b><small>정부 지원 588,000</small></td><td><b>477,000</b><small>정부 지원 1,035,000</small></td><td><b>923,000</b><small>정부 지원 1,345,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>285,000</b><small>정부 지원 471,000</small></td><td><b>723,000</b><small>정부 지원 789,000</small></td><td><b>1,199,000</b><small>정부 지원 1,069,000</small></td></tr>
                 </tbody>
               </table>
-              <p class="fee-unit">단위: 원 / 총 금액 기준</p>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
             </div>
             <div class="fee" id="fee-A2" data-off>
               <table class="fee-tbl">
                 <caption>아기 1명 · 둘째 — 본인부담금</caption>
-                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 1,464,000</small></th><th scope="col">표준 15일<small>서비스 가격 2,196,000</small></th><th scope="col">연장 20일<small>서비스 가격 2,928,000</small></th></tr></thead>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 1,512,000</small></th><th scope="col">표준 15일<small>서비스 가격 2,268,000</small></th><th scope="col">연장 20일<small>서비스 가격 3,024,000</small></th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">가형</th><td><b>119,000</b><small>정부 지원 1,345,000</small></td><td><b>402,000</b><small>정부 지원 1,794,000</small></td><td><b>834,000</b><small>정부 지원 2,094,000</small></td></tr>
-                  <tr><th scope="row">통합형</th><td><b>299,000</b><small>정부 지원 1,165,000</small></td><td><b>671,000</b><small>정부 지원 1,525,000</small></td><td><b>1,161,000</b><small>정부 지원 1,767,000</small></td></tr>
-                  <tr><th scope="row">라형</th><td><b>521,000</b><small>정부 지원 943,000</small></td><td><b>1,003,000</b><small>정부 지원 1,193,000</small></td><td><b>1,488,000</b><small>정부 지원 1,440,000</small></td></tr>
+                  <tr><th scope="row">가형</th><td><b>123,000</b><small>정부 지원 1,389,000</small></td><td><b>416,000</b><small>정부 지원 1,852,000</small></td><td><b>861,000</b><small>정부 지원 2,163,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>309,000</b><small>정부 지원 1,203,000</small></td><td><b>693,000</b><small>정부 지원 1,575,000</small></td><td><b>1,199,000</b><small>정부 지원 1,825,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>539,000</b><small>정부 지원 973,000</small></td><td><b>1,036,000</b><small>정부 지원 1,232,000</small></td><td><b>1,537,000</b><small>정부 지원 1,487,000</small></td></tr>
                 </tbody>
               </table>
-              <p class="fee-unit">단위: 원 / 총 금액 기준</p>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
             </div>
             <div class="fee" id="fee-A3" data-off>
               <table class="fee-tbl">
                 <caption>아기 1명 · 셋째 이상 — 본인부담금</caption>
-                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 1,464,000</small></th><th scope="col">표준 15일<small>서비스 가격 2,196,000</small></th><th scope="col">연장 20일<small>서비스 가격 2,928,000</small></th></tr></thead>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 1,512,000</small></th><th scope="col">표준 15일<small>서비스 가격 2,268,000</small></th><th scope="col">연장 20일<small>서비스 가격 3,024,000</small></th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">가형</th><td><b>90,000</b><small>정부 지원 1,374,000</small></td><td><b>358,000</b><small>정부 지원 1,838,000</small></td><td><b>774,000</b><small>정부 지원 2,154,000</small></td></tr>
-                  <tr><th scope="row">통합형</th><td><b>269,000</b><small>정부 지원 1,195,000</small></td><td><b>648,000</b><small>정부 지원 1,548,000</small></td><td><b>1,131,000</b><small>정부 지원 1,797,000</small></td></tr>
-                  <tr><th scope="row">라형</th><td><b>491,000</b><small>정부 지원 973,000</small></td><td><b>960,000</b><small>정부 지원 1,236,000</small></td><td><b>1,429,000</b><small>정부 지원 1,499,000</small></td></tr>
+                  <tr><th scope="row">가형</th><td><b>93,000</b><small>정부 지원 1,419,000</small></td><td><b>370,000</b><small>정부 지원 1,898,000</small></td><td><b>800,000</b><small>정부 지원 2,224,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>277,000</b><small>정부 지원 1,235,000</small></td><td><b>669,000</b><small>정부 지원 1,599,000</small></td><td><b>1,168,000</b><small>정부 지원 1,856,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>507,000</b><small>정부 지원 1,005,000</small></td><td><b>992,000</b><small>정부 지원 1,276,000</small></td><td><b>1,475,000</b><small>정부 지원 1,549,000</small></td></tr>
                 </tbody>
               </table>
-              <p class="fee-unit">단위: 원 / 총 금액 기준</p>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
             </div>
             <div class="fee" id="fee-B1" data-off>
               <table class="fee-tbl">
                 <caption>쌍둥이 · 관리사 1명 — 본인부담금</caption>
-                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 1,832,000</small></th><th scope="col">표준 15일<small>서비스 가격 2,748,000</small></th><th scope="col">연장 20일<small>서비스 가격 3,664,000</small></th></tr></thead>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 1,888,000</small></th><th scope="col">표준 15일<small>서비스 가격 2,832,000</small></th><th scope="col">연장 20일<small>서비스 가격 3,776,000</small></th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">가형</th><td><b>74,000</b><small>정부 지원 1,758,000</small></td><td><b>391,000</b><small>정부 지원 2,357,000</small></td><td><b>893,000</b><small>정부 지원 2,771,000</small></td></tr>
-                  <tr><th scope="row">통합형</th><td><b>260,000</b><small>정부 지원 1,572,000</small></td><td><b>698,000</b><small>정부 지원 2,050,000</small></td><td><b>1,228,000</b><small>정부 지원 2,436,000</small></td></tr>
-                  <tr><th scope="row">라형</th><td><b>558,000</b><small>정부 지원 1,274,000</small></td><td><b>1,143,000</b><small>정부 지원 1,605,000</small></td><td><b>1,712,000</b><small>정부 지원 1,952,000</small></td></tr>
+                  <tr><th scope="row">가형</th><td><b>76,000</b><small>정부 지원 1,812,000</small></td><td><b>403,000</b><small>정부 지원 2,429,000</small></td><td><b>921,000</b><small>정부 지원 2,855,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>268,000</b><small>정부 지원 1,620,000</small></td><td><b>719,000</b><small>정부 지원 2,113,000</small></td><td><b>1,265,000</b><small>정부 지원 2,511,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>575,000</b><small>정부 지원 1,313,000</small></td><td><b>1,178,000</b><small>정부 지원 1,654,000</small></td><td><b>1,764,000</b><small>정부 지원 2,012,000</small></td></tr>
                 </tbody>
               </table>
-              <p class="fee-unit">단위: 원 / 총 금액 기준</p>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
             </div>
             <div class="fee" id="fee-B2" data-off>
               <table class="fee-tbl">
                 <caption>쌍둥이 · 관리사 2명 — 본인부담금</caption>
-                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 2,848,000</small></th><th scope="col">표준 15일<small>서비스 가격 4,272,000</small></th><th scope="col">연장 20일<small>서비스 가격 5,696,000</small></th></tr></thead>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 10일<small>서비스 가격 2,928,000</small></th><th scope="col">표준 15일<small>서비스 가격 4,392,000</small></th><th scope="col">연장 20일<small>서비스 가격 5,856,000</small></th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">가형</th><td><b>234,000</b><small>정부 지원 2,614,000</small></td><td><b>794,000</b><small>정부 지원 3,478,000</small></td><td><b>1,407,000</b><small>정부 지원 4,289,000</small></td></tr>
-                  <tr><th scope="row">통합형</th><td><b>479,000</b><small>정부 지원 2,369,000</small></td><td><b>1,107,000</b><small>정부 지원 3,165,000</small></td><td><b>1,781,000</b><small>정부 지원 3,915,000</small></td></tr>
-                  <tr><th scope="row">라형</th><td><b>844,000</b><small>정부 지원 2,004,000</small></td><td><b>1,574,000</b><small>정부 지원 2,698,000</small></td><td><b>2,343,000</b><small>정부 지원 3,353,000</small></td></tr>
+                  <tr><th scope="row">가형</th><td><b>241,000</b><small>정부 지원 2,687,000</small></td><td><b>816,000</b><small>정부 지원 3,576,000</small></td><td><b>1,447,000</b><small>정부 지원 4,409,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>492,000</b><small>정부 지원 2,436,000</small></td><td><b>1,138,000</b><small>정부 지원 3,254,000</small></td><td><b>1,831,000</b><small>정부 지원 4,025,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>868,000</b><small>정부 지원 2,060,000</small></td><td><b>1,618,000</b><small>정부 지원 2,774,000</small></td><td><b>2,408,000</b><small>정부 지원 3,448,000</small></td></tr>
                 </tbody>
               </table>
-              <p class="fee-unit">단위: 원 / 총 금액 기준</p>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
             </div>
+            <div class="fee" id="fee-C2" data-off>
+              <table class="fee-tbl">
+                <caption>세쌍둥이 · 관리사 2명 — 본인부담금</caption>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 15일<small>서비스 가격 5,688,000</small></th><th scope="col">표준 25일<small>서비스 가격 9,480,000</small></th><th scope="col">연장 40일<small>서비스 가격 15,168,000</small></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">가형</th><td><b>116,000</b><small>정부 지원 5,572,000</small></td><td><b>961,000</b><small>정부 지원 8,519,000</small></td><td><b>2,766,000</b><small>정부 지원 12,402,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>575,000</b><small>정부 지원 5,113,000</small></td><td><b>1,921,000</b><small>정부 지원 7,559,000</small></td><td><b>3,843,000</b><small>정부 지원 11,325,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>1,325,000</b><small>정부 지원 4,363,000</small></td><td><b>2,979,000</b><small>정부 지원 6,501,000</small></td><td><b>5,380,000</b><small>정부 지원 9,788,000</small></td></tr>
+                </tbody>
+              </table>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
+            </div>
+            <div class="fee" id="fee-C3" data-off>
+              <table class="fee-tbl">
+                <caption>세쌍둥이 · 관리사 3명 — 본인부담금</caption>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 15일<small>서비스 가격 6,588,000</small></th><th scope="col">표준 25일<small>서비스 가격 10,980,000</small></th><th scope="col">연장 40일<small>서비스 가격 17,568,000</small></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">가형</th><td><b>134,000</b><small>정부 지원 6,454,000</small></td><td><b>1,114,000</b><small>정부 지원 9,866,000</small></td><td><b>3,207,000</b><small>정부 지원 14,361,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>667,000</b><small>정부 지원 5,921,000</small></td><td><b>2,227,000</b><small>정부 지원 8,753,000</small></td><td><b>4,455,000</b><small>정부 지원 13,113,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>1,536,000</b><small>정부 지원 5,052,000</small></td><td><b>3,453,000</b><small>정부 지원 7,527,000</small></td><td><b>6,238,000</b><small>정부 지원 11,330,000</small></td></tr>
+                </tbody>
+              </table>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
+            </div>
+            <div class="fee" id="fee-D2" data-off>
+              <table class="fee-tbl">
+                <caption>네쌍둥이 이상 · 관리사 2명 — 본인부담금</caption>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 15일<small>서비스 가격 6,144,000</small></th><th scope="col">표준 25일<small>서비스 가격 10,240,000</small></th><th scope="col">연장 40일<small>서비스 가격 16,384,000</small></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">가형</th><td><b>125,000</b><small>정부 지원 6,019,000</small></td><td><b>1,036,000</b><small>정부 지원 9,204,000</small></td><td><b>2,983,000</b><small>정부 지원 13,401,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>621,000</b><small>정부 지원 5,523,000</small></td><td><b>2,070,000</b><small>정부 지원 8,170,000</small></td><td><b>4,143,000</b><small>정부 지원 12,241,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>1,429,000</b><small>정부 지원 4,715,000</small></td><td><b>3,211,000</b><small>정부 지원 7,029,000</small></td><td><b>5,801,000</b><small>정부 지원 10,583,000</small></td></tr>
+                </tbody>
+              </table>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
+            </div>
+            <div class="fee" id="fee-D4" data-off>
+              <table class="fee-tbl">
+                <caption>네쌍둥이 이상 · 관리사 4명 — 본인부담금</caption>
+                <thead><tr><th scope="col">소득 구분</th><th scope="col">단축 15일<small>서비스 가격 8,784,000</small></th><th scope="col">표준 25일<small>서비스 가격 14,640,000</small></th><th scope="col">연장 40일<small>서비스 가격 23,424,000</small></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">가형</th><td><b>180,000</b><small>정부 지원 8,604,000</small></td><td><b>1,491,000</b><small>정부 지원 13,149,000</small></td><td><b>4,297,000</b><small>정부 지원 19,127,000</small></td></tr>
+                  <tr><th scope="row">통합형</th><td><b>895,000</b><small>정부 지원 7,889,000</small></td><td><b>2,984,000</b><small>정부 지원 11,656,000</small></td><td><b>5,969,000</b><small>정부 지원 17,455,000</small></td></tr>
+                  <tr><th scope="row">라형</th><td><b>2,059,000</b><small>정부 지원 6,725,000</small></td><td><b>4,626,000</b><small>정부 지원 10,014,000</small></td><td><b>8,357,000</b><small>정부 지원 15,067,000</small></td></tr>
+                </tbody>
+              </table>
+              <p class="fee-unit">단위: 원 / 전체 기간 총 금액</p>
+            </div>
+            </details>
             <ul class="fee-notes">
-              <li><b>가형·통합형·라형</b>은 보건소가 건강보험료로 정해 알려 줘요. 통합형은 기준중위소득 150% 이하, 라형은 150% 초과 예외 지원이에요.</li>
-              <li>세쌍둥이 이상, 미숙아·장애 산모님 등은 금액과 기간이 달라요. 상담 때 따로 안내해 드려요.</li>
+              <li><b>가형·통합형·라형</b>은 보건소가 건강보험료로 정해 알려 줘요.</li>
+              <li><b>가형</b>은 보건소에서 자격을 확인받은 분, <b>통합형</b>은 기준중위소득 150% 이하, <b>라형</b>은 150% 초과(예외 지원)예요.</li>
+              <li>미숙아·장애 산모님 등은 기간과 금액이 달라요. 상담 때 따로 안내해 드려요.</li>
               <li>경력 관리사님을 원하시면 경력비가 더해질 수 있어요.</li>
             </ul>
-            <p class="note">2026년 보건복지부 산모·신생아 건강관리 서비스 가격·정부 지원금 기준이에요.</p>
+            <p class="note">2027년 보건복지부 산모·신생아 건강관리 서비스 가격·정부 지원금 기준이에요. 2026년에 이용을 시작하시는 분은 2026년 금액이 적용될 수 있어 상담 때 정확히 안내해 드려요.</p>
           </div>
           <p class="note">미숙아로 입원했거나 장애가 있는 산모님 등은 고를 수 있는 기간과 신청 기한이 달라요. 보건소에서 꼭 확인해 주세요.</p>
           <p class="formula">서비스 가격 − 정부 지원금 = 본인부담금</p>
@@ -278,7 +332,7 @@
           <a class="btn" href="./?pick=%EB%B3%B8%EC%9D%B8%20%EB%B6%80%EB%8B%B4%EA%B8%88#apply">내 출산일로 상담 신청 →</a>
         </section>
       </div>
-      <p class="source">2026년 산모·신생아 건강관리 지원사업과 수원시·보건소 안내 기준이에요(2026년 11월 확인). 기준은 해마다 바뀔 수 있으니 최신 내용은 관할 보건소에서 확인해 주세요.</p>
+      <p class="source">금액표는 2027년 보건복지부 서비스 가격·정부 지원금 기준, 그 밖의 안내는 2026년 산모·신생아 건강관리 지원사업과 수원시·보건소 안내 기준이에요(2026년 12월 확인). 기준은 해마다 바뀔 수 있으니 최신 내용은 관할 보건소에서 확인해 주세요.</p>
     </div>
 
     <section class="cta">
@@ -353,12 +407,64 @@ function show(id, jump) {
 }));
 show(location.hash.slice(1), false);
 addEventListener("hashchange", () => show(location.hash.slice(1), true));
-// 요금표: 아기 수·출산 순서 버튼을 누르면 그 표만 보여 줌 (스크립트가 없으면 표 전부 보임)
+// 요금표: ① 아기 수 → ② 출산 순서·관리사 수를 누르면 그 표만 보여 줌 (스크립트가 없으면 표 전부 보임)
 document.querySelectorAll(".fee[data-off]").forEach((t) => (t.hidden = true));
-document.querySelectorAll(".fee-chip").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".fee-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-  document.querySelectorAll(".fee").forEach((t) => (t.hidden = t.id !== "fee-" + b.dataset.fee));
+const feeQ2 = document.getElementById("fee-q2");
+const subs = [...document.querySelectorAll(".fee-s .fee-chip")];
+let pickFee = function (id) {
+  subs.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.fee === id)));
+  document.querySelectorAll(".fee").forEach((t) => (t.hidden = t.id !== "fee-" + id));
+}
+function pickGroup(g) {
+  document.querySelectorAll(".fee-g .fee-chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.g === g)));
+  subs.forEach((c) => (c.hidden = c.dataset.g !== g));
+  feeQ2.textContent = g === "one" ? "② 몇째 아이인가요?" : "② 관리사님은 몇 분이 오시나요?";
+  pickFee(subs.find((c) => c.dataset.g === g).dataset.fee);
+}
+document.querySelectorAll(".fee-g .fee-chip").forEach((b) => b.addEventListener("click", () => pickGroup(b.dataset.g)));
+subs.forEach((b) => b.addEventListener("click", () => pickFee(b.dataset.fee)));
+// ③ 소득 구분 → 고른 표에서 숫자를 읽어 큰 카드로 보여 줌
+let feeT = "1", feeId = "A1";
+const feeRes = document.getElementById("fee-res");
+const tChips = [...document.querySelectorAll(".fee-t .fee-chip")];
+const won = (t) => t.replace(/[^0-9,]/g, "");
+function drawFee() {
+  const tbl = document.querySelector("#fee-" + feeId + " .fee-tbl");
+  const cap = tbl.caption.textContent.replace(" — 본인부담금", "");
+  const heads = [...tbl.tHead.rows[0].cells].slice(1).map((c) => ({ name: c.firstChild.textContent.trim(), price: won(c.querySelector("small").textContent) }));
+  const rows = [...tbl.tBodies[0].rows].map((r) => ({ type: r.cells[0].textContent, cells: [...r.cells].slice(1).map((c) => ({ pay: c.querySelector("b").textContent, gov: won(c.querySelector("small").textContent) })) }));
+  let h;
+  if (feeT === "all") {
+    h = '<p class="fr-title">' + cap + ' · 소득 구분별 본인부담금</p><div class="fr-grid"><span></span>' + heads.map((x) => "<span class=fr-h>" + x.name + "</span>").join("") +
+      rows.map((r) => "<span class=fr-t>" + r.type + "</span>" + r.cells.map((c) => "<b>" + c.pay + "</b>").join("")).join("") + "</div>" +
+      '<p class="fr-foot">어느 구분인지 모르셔도 괜찮아요. 건강보험료를 알려 주시면 상담 때 정확히 계산해 드려요. <a href="./?pick=%EB%B3%B8%EC%9D%B8%20%EB%B6%80%EB%8B%B4%EA%B8%88#apply">상담 신청 →</a></p>';
+  } else {
+    const r = rows[+feeT];
+    h = '<p class="fr-title">' + cap + ' · ' + r.type + '</p><p class="fr-sub">산모님이 내시는 본인부담금</p><ul class="fr-cards">' +
+      r.cells.map((c, i) => "<li><span class=fr-name>" + heads[i].name + "</span><b>" + c.pay + "<i>원</i></b><small><span>서비스 가격 " + heads[i].price + "원</span><span>정부 지원 −" + c.gov + "원</span></small></li>").join("") + "</ul>";
+  }
+  feeRes.innerHTML = h;
+  // 바뀐 금액만 살짝 떠오르며 또렷해짐 (처음 열 때는 움직이지 않음)
+  if (!feeReady) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  feeRes.querySelectorAll(".fr-cards li, .fr-grid b, .fr-title").forEach((el, i) => {
+    el.animate(calm ? [{ opacity: 0 }, { opacity: 1 }] :
+      [{ opacity: 0, transform: "translateY(6px)", filter: "blur(3px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+      { duration: calm ? 160 : 260, delay: calm ? 0 : [0, 30, 65, 95][Math.min(i, 3)], easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+  });
+}
+let feeReady = false;
+tChips.forEach((b) => b.addEventListener("click", () => {
+  feeT = b.dataset.t;
+  tChips.forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+  drawFee();
 }));
+const pickFee0 = pickFee;
+pickFee = (id) => { pickFee0(id); feeId = id; drawFee(); };
+feeRes.hidden = false;
+document.querySelector(".fee-all").open = false;
+pickGroup("one");
+feeReady = true;
   </script>
   <!-- 네이버 애널리틱스 (사임당 홈케어 수원) -->
   <script src="https://wcs.pstatic.net/wcslog.js"></script>

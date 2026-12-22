@@ -649,3 +649,5 @@ body.dock-on { padding-bottom: 88px; }
   .dock-act .cbtn { min-height: 46px; padding: 0 16px; font-size: 15px; }
   body.dock-on { padding-bottom: 72px; }
 }
+.facts .fee-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--accent-text); border-bottom: 1px solid currentColor; text-decoration: none; }
+.facts .fee-link:hover { opacity: .75; }
